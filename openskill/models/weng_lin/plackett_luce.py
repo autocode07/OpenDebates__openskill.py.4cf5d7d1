@@ -248,36 +248,21 @@ class PlackettLuce:
     players based on their abilities in various dimensions.
     """
 
-    def __init__(
-        self,
-        mu: Union[int, float] = 25.0,
-        sigma: Union[int, float] = 25.0 / 3.0,
-        beta: Union[int, float] = 25.0 / 6.0,
-        kappa: Union[int, float] = 0.0001,
-        gamma: Callable[
-            [
-                Union[int, float],
-                int,
-                Union[int, float],
-                Union[int, float],
-                Sequence[PlackettLuceRating],
-                int,
-            ],
-            Union[int, float],
-        ] = _gamma,
-        tau: Union[int, float] = 25.0 / 300.0,
-        limit_sigma: bool = False,
-    ):
-        r"""
+    def __init__(self, mu: Union[int, float]=25.0, sigma: Union[int, float]=
+        25.0 / 3.0, beta: Union[int, float]=25.0 / 6.0, kappa: Union[int, float
+        ]=0.0001, gamma: Callable[[Union[int, float], int, Union[int, float],
+        Union[int, float], Sequence[PlackettLuceRating], int], Union[int, float
+        ]]=_gamma, tau: Union[int, float]=25.0 / 300.0, limit_sigma: bool=False):
+        """
         :param mu: Represents the initial belief about the skill of
                    a player before any matches have been played. Known
                    mostly as the mean of the Guassian prior distribution.
 
-                   *Represented by:* :math:`\mu`
+                   *Represented by:* :math:`\\mu`
 
         :param sigma: Standard deviation of the prior distribution of player.
 
-                      *Represented by:* :math:`\sigma = \frac{\mu}{z}`
+                      *Represented by:* :math:`\\sigma = \\frac{\\mu}{z}`
                       where :math:`z` is an integer that represents the
                       variance of the skill of a player.
 
@@ -286,51 +271,37 @@ class PlackettLuce:
                      or variability present in the prior distribution of
                      ratings.
 
-                     *Represented by:* :math:`\beta = \frac{\sigma}{2}`
+                     *Represented by:* :math:`\\beta = \\frac{\\sigma}{2}`
 
         :param kappa: Arbitrary small positive real number that is used to
                       prevent the variance of the posterior distribution from
                       becoming too small or negative. It can also be thought
                       of as a regularization parameter.
 
-                      *Represented by:* :math:`\kappa`
+                      *Represented by:* :math:`\\kappa`
 
         :param gamma: Custom function you can pass that must contain 5
                       parameters. The function must return a float or int.
 
-                      *Represented by:* :math:`\gamma`
+                      *Represented by:* :math:`\\gamma`
 
         :param tau: Additive dynamics parameter that prevents sigma from
                     getting too small to increase rating change volatility.
 
-                    *Represented by:* :math:`\tau`
+                    *Represented by:* :math:`\\tau`
 
         :param limit_sigma: Boolean that determines whether to restrict
                             the value of sigma from increasing.
 
         """
-        # Model Parameters
-        self.mu: Union[int, float] = float(mu)
-        self.sigma: Union[int, float] = float(sigma)
-        self.beta: Union[int, float] = beta
-        self.kappa: Union[int, float] = float(kappa)
-        self.gamma: Callable[
-            [
-                Union[int, float],
-                int,
-                Union[int, float],
-                Union[int, float],
-                Sequence[PlackettLuceRating],
-                int,
-            ],
-            Union[int, float],
-        ] = gamma
-
-        self.tau: Union[int, float] = float(tau)
-        self.limit_sigma: bool = limit_sigma
-
-        # Model Data Container
-        self.PlackettLuceRating: Type[PlackettLuceRating] = PlackettLuceRating
+        self.mu = mu
+        self.sigma = sigma
+        self.beta = beta
+        self.kappa = kappa
+        self.gamma = gamma
+        self.tau = tau
+        self.limit_sigma = limit_sigma
+        self.PlackettLuceRating = PlackettLuceRating
 
     def __repr__(self) -> str:
         return f"PlackettLuce(mu={self.mu}, sigma={self.sigma})"
