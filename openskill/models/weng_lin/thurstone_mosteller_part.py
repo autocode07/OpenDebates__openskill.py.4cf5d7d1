@@ -204,12 +204,10 @@ class ThurstoneMostellerPartTeamRating:
 
     def __eq__(self, other: Any) -> bool:
         if isinstance(other, ThurstoneMostellerPartTeamRating):
-            return (
-                self.mu == other.mu
-                and self.sigma_squared == other.sigma_squared
-                and self.team == other.team
-                and self.rank == other.rank
-            )
+            return (self.mu == other.mu and 
+                    self.sigma_squared == other.sigma_squared and 
+                    self.team == other.team and 
+                    self.rank == other.rank)
         else:
             return NotImplemented
 
