@@ -56,21 +56,11 @@ class BradleyTerryFullRating:
         return f"BradleyTerryFullRating(mu={self.mu}, sigma={self.sigma})"
 
     def __str__(self) -> str:
+        """TODO: Implement this function"""
         if self.name:
-            return (
-                f"Bradley-Terry Full Pairing Player Data: \n\n"
-                f"id: {self.id}\n"
-                f"name: {self.name}\n"
-                f"mu: {self.mu}\n"
-                f"sigma: {self.sigma}\n"
-            )
+            return f"BradleyTerryFullRating(name='{self.name}', mu={self.mu}, sigma={self.sigma})"
         else:
-            return (
-                f"Bradley-Terry Full Pairing Player Data: \n\n"
-                f"id: {self.id}\n"
-                f"mu: {self.mu}\n"
-                f"sigma: {self.sigma}\n"
-            )
+            return f"BradleyTerryFullRating(mu={self.mu}, sigma={self.sigma})"
 
     def __hash__(self) -> int:
         return hash((self.id, self.mu, self.sigma))
