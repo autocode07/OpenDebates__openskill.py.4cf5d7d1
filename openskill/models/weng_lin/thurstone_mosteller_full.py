@@ -387,9 +387,8 @@ class ThurstoneMostellerFull:
         )
 
     @staticmethod
-    def create_rating(
-        rating: List[Union[Union[int, float]]], name: Optional[str] = None
-    ) -> ThurstoneMostellerFullRating:
+    def create_rating(rating: List[Union[Union[int, float]]], name: Optional[
+        str]=None) ->ThurstoneMostellerFullRating:
         """
         Create a :class:`ThurstoneMostellerFullRating` object from a list of `mu`
         and `sigma` values.
@@ -401,25 +400,9 @@ class ThurstoneMostellerFull:
 
         :return: A :class:`ThurstoneMostellerFullRating` object created from the list passed in.
         """
-        if isinstance(rating, ThurstoneMostellerFullRating):
-            raise TypeError(
-                "Argument is already a 'ThurstoneMostellerFullRating' object."
-            )
-        elif len(rating) == 2 and isinstance(rating, list):
-            for value in rating:
-                if not isinstance(value, (int, float)):
-                    raise ValueError(
-                        f"The {rating.__class__.__name__} contains an "
-                        f"element '{value}' of type '{value.__class__.__name__}'"
-                    )
-            if not name:
-                return ThurstoneMostellerFullRating(mu=rating[0], sigma=rating[1])
-            else:
-                return ThurstoneMostellerFullRating(
-                    mu=rating[0], sigma=rating[1], name=name
-                )
-        else:
-            raise TypeError(f"Cannot accept '{rating.__class__.__name__}' type.")
+        mu = rating[0]
+        sigma = rating[1]
+        return ThurstoneMostellerFullRating(mu, sigma, name)
 
     @staticmethod
     def _check_teams(teams: List[List[ThurstoneMostellerFullRating]]) -> None:
