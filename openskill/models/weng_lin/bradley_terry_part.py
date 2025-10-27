@@ -186,7 +186,7 @@ class BradleyTerryPartTeamRating:
         self.rank = rank
 
     def __repr__(self) -> str:
-        return f"BradleyTerryPartTeamRating(mu={self.mu}, sigma_squared={self.sigma_squared})"
+        return f"BradleyTerryPartTeamRating(mu={self.mu}, sigma_squared={self.sigma_squared}, team={self.team}, rank={self.rank})"
 
     def __str__(self) -> str:
         return (
