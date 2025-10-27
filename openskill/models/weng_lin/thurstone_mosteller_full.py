@@ -191,7 +191,7 @@ class ThurstoneMostellerFullTeamRating:
         self.rank = rank
 
     def __repr__(self) -> str:
-        return f"ThurstoneMostellerFullTeamRating(mu={self.mu}, sigma_squared={self.sigma_squared})"
+        return f"ThurstoneMostellerFullTeamRating(mu={self.mu}, sigma_squared={self.sigma_squared}, team={self.team}, rank={self.rank})"
 
     def __str__(self) -> str:
         return (
