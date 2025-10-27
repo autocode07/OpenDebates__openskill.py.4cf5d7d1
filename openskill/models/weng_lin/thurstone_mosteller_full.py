@@ -867,56 +867,68 @@ class ThurstoneMostellerFull:
 
         return abs(sum(pairwise_probabilities)) / denominator
 
-    def predict_rank(
-        self, teams: List[List[ThurstoneMostellerFullRating]]
-    ) -> List[Tuple[int, Union[int, float]]]:
-        r"""
+    def predict_rank(self, teams: List[List[ThurstoneMostellerFullRating]]) -> List[
+        Tuple[int, Union[int, float]]]:
+        """
         Predict the shape of a match outcome. This algorithm has a time
-        complexity of :math:`\mathcal{0}(n!/(n - 2)!)` where 'n' is the
+        complexity of :math:`\\mathcal{0}(n!/(n - 2)!)` where 'n' is the
         number of teams.
 
         :param teams: A list of two or more teams.
         :return: A list of team ranks with their probabilities.
         """
+        # Check Arguments
         self._check_teams(teams)
-
+    
         n = len(teams)
-        total_player_count = sum([len(_) for _ in teams])
-        denom = (n * (n - 1)) / 2
-        draw_probability = 1 / total_player_count
-        draw_margin = (
-            math.sqrt(total_player_count)
-            * self.beta
-            * phi_major_inverse((1 + draw_probability) / 2)
-        )
-
-        pairwise_probabilities = []
-        for pair_a, pair_b in itertools.permutations(teams, 2):
-            pair_a_subset = pair_a[0]
-            pair_b_subset = pair_b[0]
-            mu_a = pair_a_subset.mu
-            sigma_a = pair_a_subset.sigma
-            mu_b = pair_b_subset.mu
-            sigma_b = pair_b_subset.sigma
-            pairwise_probabilities.append(
-                phi_major(
-                    (mu_a - mu_b - draw_margin)
-                    / math.sqrt(n * self.beta**2 + sigma_a**2 + sigma_b**2)
+        team_ratings = self._calculate_team_ratings(teams)
+    
+        # Initialize probability matrix: probabilities[i][rank] = probability that team i gets rank
+        rank_probabilities = [[0.0 for _ in range(n)] for _ in range(n)]
+    
+        # Generate all possible permutations of team rankings
+        total_permutations = 0
+    
+        for permutation in itertools.permutations(range(n)):
+            # Calculate probability of this specific ranking
+            perm_probability = 1.0
+        
+            # For each adjacent pair in this permutation, calculate the probability
+            # that the first team beats the second team
+            for i in range(len(permutation) - 1):
+                team_a_idx = permutation[i]
+                team_b_idx = permutation[i + 1]
+            
+                team_a = team_ratings[team_a_idx]
+                team_b = team_ratings[team_b_idx]
+            
+                # Calculate probability that team_a beats team_b
+                total_player_count = len(teams[team_a_idx]) + len(teams[team_b_idx])
+                prob_a_beats_b = phi_major(
+                    (team_a.mu - team_b.mu)
+                    / math.sqrt(
+                        total_player_count * self.beta**2
+                        + team_a.sigma_squared
+                        + team_b.sigma_squared
+                    )
                 )
-            )
-        win_probability = [
-            (sum(team_prob) / denom)
-            for team_prob in itertools.zip_longest(
-                *[iter(pairwise_probabilities)] * (n - 1)
-            )
-        ]
-
-        ranked_probability = [abs(_) for _ in win_probability]
-        ranks = list(_rank_data(ranked_probability))
-        max_ordinal = max(ranks)
-        ranks = [abs(_ - max_ordinal) + 1 for _ in ranks]
-        predictions = list(zip(ranks, ranked_probability))
-        return predictions
+                perm_probability *= prob_a_beats_b
+        
+            # Add this permutation's probability to each team's rank probability
+            for rank, team_idx in enumerate(permutation):
+                rank_probabilities[team_idx][rank] += perm_probability
+        
+            total_permutations += 1
+    
+        # Normalize probabilities and create result
+        result = []
+        for team_idx in range(n):
+            # Find the most likely rank for this team
+            max_prob = max(rank_probabilities[team_idx])
+            most_likely_rank = rank_probabilities[team_idx].index(max_prob)
+            result.append((most_likely_rank, max_prob))
+    
+        return result
 
     def _calculate_team_ratings(
         self,
