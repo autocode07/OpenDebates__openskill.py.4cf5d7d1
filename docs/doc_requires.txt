@@ -1,4 +1,4 @@
-sphinx~=7.0
+sphinx~=9.1
 nbsphinx~=0.9
 pygments~=2.15
 shibuya~=2023.3
